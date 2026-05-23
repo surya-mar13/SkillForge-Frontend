@@ -3,6 +3,8 @@ import axios from "axios";
 const defaultBackend = "https://skillforge-backend-2.onrender.com";
 const envBase = import.meta.env.VITE_API_BASE_URL || "";
 const baseURL = (envBase || defaultBackend).replace(/\/$/, "");
+// Log resolved backend URL to help debug requests in browser console
+console.debug("API baseURL:", baseURL);
 
 export const apiClient = axios.create({
   baseURL,
