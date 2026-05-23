@@ -8,7 +8,6 @@ console.debug("API baseURL:", baseURL);
 
 export const apiClient = axios.create({
   baseURL,
-  withCredentials: true,
 });
 
 let unauthorizedHandler = null;
