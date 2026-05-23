@@ -42,7 +42,7 @@ export function LoginPage() {
       }
 
       if (err.code === "ERR_NETWORK") {
-        setError("Cannot reach server. Start backend on http://localhost:5000 and try again.");
+        setError("Cannot reach server. Start backend on https://skillforge-backend-2.onrender.com and try again.");
         return;
       }
 

@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const BASE_URL =
-  "http://localhost:5000/student-api/cart";
+  (import.meta.env.VITE_API_BASE_URL || "https://skillforge-backend-2.onrender.com").replace(/\/$/, "") + "/student-api/cart";
 
 export const getCartAPI = async (token) => {
   const response = await axios.get(BASE_URL, {
