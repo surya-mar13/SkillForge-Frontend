@@ -30,7 +30,20 @@ export function RegisterPage() {
       setSuccess("Registration successful. Please login.");
       setTimeout(() => navigate("/login"), 800);
     } catch (err) {
-      setError(err.response?.data?.message || "Unable to register");
+      const status = err.response?.status;
+      const backendMessage = err.response?.data?.message;
+
+      if (backendMessage) {
+        setError(backendMessage);
+        return;
+      }
+
+      if (err.code === "ERR_NETWORK") {
+        setError("Cannot reach the backend. Restart the dev server and try again.");
+        return;
+      }
+
+      setError(status ? `Unable to register (HTTP ${status}).` : "Unable to register");
     }
   };
 
@@ -62,6 +75,7 @@ export function RegisterPage() {
             type="password"
             value={form.password}
             onChange={onChange}
+            minLength={8}
             required
           />
         </label>
